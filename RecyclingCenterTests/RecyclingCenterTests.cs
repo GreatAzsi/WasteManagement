@@ -71,6 +71,37 @@ namespace RecyclingCenterTests
             Assert.AreEqual(heaviest.HouseholdId, "H-003");
             Assert.AreEqual(heaviest.WeightKg, 101);
         }
+       
+
+        [TestMethod]
+        public void TotalWeight_HouseholdWithoutDeliveries_ReturnsZero()
+        {
+            WasteDelivery delivery = new WasteDelivery("H-001", WasteType.Paper, 40);
+            _center.AddDelivery(delivery);
+
+            Assert.AreEqual(0, _center.TotalWeight("H-999"));
+        }
+
+        [TestMethod]
+        public void TotalWeightByType_NoDeliveryOfType_ReturnsZero()
+        {
+            WasteDelivery delivery = new WasteDelivery("H-001", WasteType.Paper, 40);
+            _center.AddDelivery(delivery);
+
+            Assert.AreEqual(0, _center.TotalWeightByType(WasteType.Metal));
+        }
+
+        [TestMethod]
+        public void TotalFee_TwoHouseholds_SumsOnlyRequestedHouseholdFees()
+        {
+            WasteDelivery delivery1 = new WasteDelivery("H-001", WasteType.Plastic, 60);
+            _center.AddDelivery(delivery1);
+            WasteDelivery delivery2 = new WasteDelivery("H-001", WasteType.Paper, 40);
+            _center.AddDelivery(delivery2);
+            WasteDelivery delivery3 = new WasteDelivery("H-002", WasteType.Metal, 100);
+            _center.AddDelivery(delivery3);
+            Assert.AreEqual(300, _center.TotalFee("H-001"));
+        }
 
 
     }
