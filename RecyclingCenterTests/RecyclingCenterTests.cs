@@ -19,7 +19,23 @@ namespace RecyclingCenterTests
         {
             Assert.AreEqual(_center.DeliveryCount(), 0);
         }
+        [TestMethod]
+        public void AddDelivery_ValidDelivery_ReturnsTrue()
+        {
+            WasteDelivery delivery = new WasteDelivery("H-001", WasteType.Paper, 30);
+            bool result = _center.AddDelivery(delivery);
+            Assert.IsTrue(result);
+           
+        }
+        [TestMethod]
+        public void AddDelivery_InvalidDelivery_ReturnsFalse()
+        {
+            WasteDelivery delivery = new WasteDelivery("", WasteType.Paper, 30);
+            bool result = _center.AddDelivery(delivery);
+            Assert.IsFalse(result);
+        }
         
+
     }
     
     
