@@ -46,5 +46,19 @@
             WasteDelivery delivery = new WasteDelivery("H-001", WasteType.Electronic, 10);
             Assert.AreEqual(delivery.PricePerKg(), 0);
         }
+        [TestMethod]
+        public void CalculateFee_WeightEqualsFreeLimit_ReturnsZero()
+        {
+            WasteDelivery delivery = new WasteDelivery("H-001", WasteType.Paper, 50);
+            int fee = delivery.CalculateFee();
+            Assert.AreEqual(fee, 0);
+        }
+        [TestMethod]
+        public void CalculateFee_PlasticAboveFreeLimit_ReturnsFeeForExtraKg()
+        {
+            WasteDelivery delivery = new WasteDelivery("H-001", WasteType.Plastic, 60);
+            int fee = delivery.CalculateFee();
+            Assert.AreEqual(fee, 300); 
+        }
     }
 }
