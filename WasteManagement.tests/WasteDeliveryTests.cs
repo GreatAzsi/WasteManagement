@@ -19,20 +19,32 @@
         [TestMethod]
         public void IsValid_WeightIsZero_ReturnsFalse()
         {
-            WasteDelivery delivery = new WasteDelivery("H-001", WasteType.Paper, 0);
+            WasteDelivery delivery = new WasteDelivery("H-001", WasteType.Glass, 0);
             Assert.IsFalse(delivery.IsValid());
         }
         [TestMethod]
         public void IsValid_WeightIs200_ReturnsTrue()
         {
-            WasteDelivery delivery = new WasteDelivery("H-001", WasteType.Paper, 200);
+            WasteDelivery delivery = new WasteDelivery("H-001", WasteType.Glass, 200);
             Assert.IsTrue(delivery.IsValid());
         }
         [TestMethod]
         public void IsValid_EmptyHouseholdId_ReturnsFalse()
         {
-            WasteDelivery delivery = new WasteDelivery("", WasteType.Paper, 30);
+            WasteDelivery delivery = new WasteDelivery("", WasteType.Glass, 30);
             Assert.IsFalse(delivery.IsValid());
+        }
+        [TestMethod]
+        public void PricePerKg_Plastic_Returns30()
+        {
+            WasteDelivery delivery = new WasteDelivery("H-001", WasteType.Plastic, 10);
+            Assert.AreEqual(delivery.PricePerKg(), 30);
+        }
+        [TestMethod]
+        public void PricePerKg_Electronic_Returns0()
+        {
+            WasteDelivery delivery = new WasteDelivery("H-001", WasteType.Electronic, 10);
+            Assert.AreEqual(delivery.PricePerKg(), 0);
         }
     }
 }
