@@ -55,6 +55,12 @@ namespace RecyclingCenterTests
         [TestMethod]
         public void HeaviestDelivery_NoDeliveries_ReturnsNull()
         {
+            WasteDelivery heaviest = _center.HeaviestDelivery();
+            Assert.IsNull(heaviest);
+        }
+        [TestMethod]
+        public void HeaviestDelivery_ThreeDeliveries_ReturnsHeaviest()
+        {
             WasteDelivery delivery = new WasteDelivery("H-001", WasteType.Paper, 100);
             _center.AddDelivery(delivery);
             WasteDelivery delivery2 = new WasteDelivery("H-002", WasteType.Plastic, 75);
