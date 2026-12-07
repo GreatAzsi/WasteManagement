@@ -52,6 +52,19 @@ namespace RecyclingCenterTests
             bool result = _center.AddDelivery(delivery2);
             Assert.IsFalse(delivery2.IsValid() == result);
         }
+        [TestMethod]
+        public void HeaviestDelivery_NoDeliveries_ReturnsNull()
+        {
+            WasteDelivery delivery = new WasteDelivery("H-001", WasteType.Paper, 100);
+            _center.AddDelivery(delivery);
+            WasteDelivery delivery2 = new WasteDelivery("H-002", WasteType.Plastic, 75);
+            _center.AddDelivery(delivery2);
+            WasteDelivery delivery3 = new WasteDelivery("H-003", WasteType.Glass, 101);
+            _center.AddDelivery(delivery3);
+            WasteDelivery heaviest = _center.HeaviestDelivery();
+            Assert.AreEqual(heaviest.HouseholdId, "H-003");
+            Assert.AreEqual(heaviest.WeightKg, 101);
+        }
 
 
     }
