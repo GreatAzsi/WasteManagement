@@ -22,19 +22,37 @@ namespace RecyclingCenterTests
         [TestMethod]
         public void AddDelivery_ValidDelivery_ReturnsTrue()
         {
-            WasteDelivery delivery = new WasteDelivery("H-001", WasteType.Paper, 30);
-            bool result = _center.AddDelivery(delivery);
-            Assert.IsTrue(result);
+            WasteDelivery delivery = new WasteDelivery("H-001", WasteType.Paper, 40);
+            _center.AddDelivery(delivery);
+            Assert.AreEqual(_center.DeliveryCount(), 1);
            
         }
         [TestMethod]
         public void AddDelivery_InvalidDelivery_ReturnsFalse()
         {
-            WasteDelivery delivery = new WasteDelivery("", WasteType.Paper, 30);
-            bool result = _center.AddDelivery(delivery);
-            Assert.IsFalse(result);
+            WasteDelivery delivery = new WasteDelivery("H-001", WasteType.Paper, 0);
+           _center.AddDelivery(delivery);
+            Assert.AreEqual(_center.DeliveryCount(), 0);
         }
-        
+        [TestMethod]
+        public void AddDelivery_TotalReachesYearlyLimit_ReturnsTrue()
+        {
+            WasteDelivery delivery = new WasteDelivery("H-001", WasteType.Paper, 200);
+            _center.AddDelivery(delivery);
+            WasteDelivery delivery2 = new WasteDelivery("H-001", WasteType.Glass, 100);
+            bool result = _center.AddDelivery(delivery2);
+            Assert.IsTrue(delivery2.IsValid() == result);
+        }
+        [TestMethod]
+        public void AddDelivery_TotalExceedsYearlyLimit_ReturnsFalse()
+        {
+            WasteDelivery delivery = new WasteDelivery("H-001", WasteType.Paper, 200);
+            _center.AddDelivery(delivery);
+            WasteDelivery delivery2 = new WasteDelivery("H-001", WasteType.Glass, 101);
+            bool result = _center.AddDelivery(delivery2);
+            Assert.IsFalse(delivery2.IsValid() == result);
+        }
+
 
     }
     

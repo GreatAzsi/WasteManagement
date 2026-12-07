@@ -18,11 +18,11 @@ public class RecyclingCenter
 
     public bool AddDelivery(WasteDelivery delivery)
     {
-        if (!delivery.IsValid())
+        if (delivery.IsValid() == false)
         {
             return false;
         }
-        if (TotalWeight(delivery.HouseholdId) + delivery.WeightKg >= YearlyLimitKg)
+        if (TotalWeight(delivery.HouseholdId) + delivery.WeightKg > YearlyLimitKg)
         {
             return false;
         }
