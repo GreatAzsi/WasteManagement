@@ -60,5 +60,19 @@
             int fee = delivery.CalculateFee();
             Assert.AreEqual(fee, 300); 
         }
+        [TestMethod]
+        public void CalculateFee_LowestKgWherePaid_ReturnsFeeForExtraPay()
+        {
+            WasteDelivery delivery = new WasteDelivery("H-001", WasteType.Paper, 51);
+            int fee = delivery.CalculateFee();
+            Assert.AreEqual(fee, 20);
+        }
+        [TestMethod]
+        public void CalculateFee_ElectronicAboveFreeLimit_ReturnsZero()
+        {
+            WasteDelivery delivery = new WasteDelivery("H-001", WasteType.Electronic, 60);
+            int fee = delivery.CalculateFee();
+            Assert.AreEqual(fee, 0);
+        }
     }
 }
